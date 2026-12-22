@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#BADCEA">
+<meta name="description" content="2027 一起跨年吧 · 可上传、拼图、合成与分享的跨年照片墙">
+<title>2027 一起跨年吧 · 照片墙</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236B8E7A'/%3E%3Ctext x='32' y='45' font-size='30' text-anchor='middle' fill='%23fff' font-family='serif'%3E27%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true">
+  <symbol id="ic-music" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.6" cy="18" r="2.4"/><circle cx="16.6" cy="16" r="2.4"/></symbol>
+  <symbol id="ic-film" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7.5 5v14M16.5 5v14M3 9.5h4.5M3 14.5h4.5M16.5 9.5H21M16.5 14.5H21"/></symbol>
+  <symbol id="ic-frame" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="7.5" y="7.5" width="9" height="9" rx="1"/></symbol>
+  <symbol id="ic-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.4" cy="9.4" r="1.7"/><path d="m4 17.5 4.8-5 4.4 4.4 3.3-3.4L21 17"/></symbol>
+  <symbol id="ic-pen" viewBox="0 0 24 24"><path d="M4 20s.8-3.6 2.6-5.4l7.6-7.6 3 3-7.6 7.6C7.8 19.4 4 20 4 20Z"/><path d="m15.4 4.6 1.6-1.6 3.9 3.9-1.6 1.6"/></symbol>
+  <symbol id="ic-spark" viewBox="0 0 24 24"><path d="M11 3.2 12.7 8.3 17.8 10 12.7 11.7 11 16.8 9.3 11.7 4.2 10 9.3 8.3Z"/><path d="m18.2 14.4.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9Z"/></symbol>
+  <symbol id="ic-msg" viewBox="0 0 24 24"><path d="M4.2 5.2h15.6a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H9.4L4.6 20v-13a1 1 0 0 1 1-1Z"/><path d="M8.4 9.6h7.2M8.4 12.8h4.6"/></symbol>
+  <symbol id="ic-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.9 1.9M16.6 16.6l1.9 1.9M18.5 5.5l-1.9 1.9M7.4 16.6l-1.9 1.9"/></symbol>
+  <symbol id="ic-list" viewBox="0 0 24 24"><path d="M3.8 6.8h16.4M3.8 12h16.4M3.8 17.2h16.4"/></symbol>
+  <symbol id="ic-share" viewBox="0 0 24 24"><path d="M12 3.6v10.8"/><path d="m8.2 7.4 3.8-3.8 3.8 3.8"/><path d="M5 13.4v5.4a1.6 1.6 0 0 0 1.6 1.6h10.8a1.6 1.6 0 0 0 1.6-1.6v-5.4"/></symbol>
+  <symbol id="ic-upload" viewBox="0 0 24 24"><path d="M12 15.6V4"/><path d="m8.2 7.8 3.8-3.8 3.8 3.8"/><path d="M4.4 15.4v3.4a1.6 1.6 0 0 0 1.6 1.6h12a1.6 1.6 0 0 0 1.6-1.6v-3.4"/></symbol>
+</svg>
+
+<div class="app">
+  <div class="bg"><img id="bgImg" alt="照片墙背景"></div>
+  <div class="veil"></div>
+  <canvas id="fx" class="fx"></canvas>
+
+  <header class="topbar">
+    <a class="pill" href="./"><span class="chev">‹</span>首页</a>
+    <button class="pill round" id="btnShareTop" title="分享照片墙">
+      <svg class="ic"><use href="#ic-share"/></svg>
+    </button>
+  </header>
+
+  <section class="headline">
+    <button class="rail-btn music-btn" data-panel="music"><svg class="ic"><use href="#ic-music"/></svg><span>换音乐</span></button>
+    <h1 class="title" id="wallTitle">2027
+一起跨年吧</h1>
+    <p class="subtitle" id="wallSub">值此跨年之际</p>
+    <div class="countdown" id="countdown" hidden>
+      <span class="cd-label">距 2027 还有</span>
+      <span class="cd-time" id="cdTime">--</span>
+    </div>
+  </section>
+
+  <div class="body">
+    <div class="stage" id="stage" data-frame="bare" data-layout="heart"></div>
+
+    <div class="lower">
+      <div class="film" aria-hidden="true">
+        <div class="marquee"><div class="mq-track" id="mqTrack"></div></div>
+      </div>
+
+      <nav class="rail rail-l">
+        <div class="switch-row">
+          <button class="switch" id="switchCd" role="switch" aria-checked="false" aria-label="开启倒计时"><i></i></button>
+          <span>开启倒计时</span>
+        </div>
+        <button class="rail-btn" data-panel="danmaku"><svg class="ic"><use href="#ic-film"/></svg><span>胶片弹幕</span></button>
+        <button class="rail-btn" data-panel="frame"><svg class="ic"><use href="#ic-frame"/></svg><span>定制相框</span></button>
+      </nav>
+
+      <nav class="rail rail-r">
+        <button class="rail-btn" data-panel="bg"><svg class="ic"><use href="#ic-image"/></svg><span>换背景</span></button>
+        <button class="rail-btn" data-panel="title"><svg class="ic"><use href="#ic-pen"/></svg><span>换标题</span></button>
+        <button class="rail-btn" data-panel="fx"><svg class="ic"><use href="#ic-spark"/></svg><span>特效</span></button>
+        <button class="rail-btn" data-panel="msg"><svg class="ic"><use href="#ic-msg"/></svg><span>留言</span><i class="dot" id="msgDot" hidden></i></button>
+      </nav>
+
+      <section class="tools">
+        <p class="hint" id="hint">拼满后，可合成照片墙图片及视频</p>
+        <div class="actions">
+          <button class="btn ghost" id="btnUpload">上传照片</button>
+          <span class="caret" aria-hidden="true">⌄</span>
+          <button class="btn primary" id="btnCompose">合成照片墙</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <nav class="footbar">
+    <button class="foot-btn" data-panel="manage"><svg class="ic"><use href="#ic-gear"/></svg>照片墙管理<i>›</i></button>
+    <span class="foot-sep"></span>
+    <button class="foot-btn" data-panel="list"><svg class="ic"><use href="#ic-list"/></svg>照片列表<i>›</i></button>
+  </nav>
+</div>
+
+<div class="sheet-mask" id="mask" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head">
+      <h2 id="sheetTitle"></h2>
+      <button class="sheet-close" id="sheetClose" aria-label="关闭">✕</button>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<input type="file" id="filePhoto" accept="image/*" multiple hidden>
+<input type="file" id="fileBg" accept="image/*" hidden>
+<input type="file" id="fileMusic" accept="audio/*" hidden>
+<input type="file" id="fileJson" accept="application/json,.json" hidden>
+
+<script src="./main.js"></script>
+</body>
+</html>
