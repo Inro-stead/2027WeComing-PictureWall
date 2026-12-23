@@ -1,13 +1,13 @@
 @font-face{
   font-family:"YanshiLiuyunkai";
-  src:url("./fonts/yanshi-liuyunkai.ttf") format("truetype");
+  src:url("./fonts/yanshi-liuyunkai.woff2") format("woff2");
   font-weight:400 700;
   font-style:normal;
   font-display:swap;
 }
 @font-face{
   font-family:"HuiwenMincho";
-  src:url("./fonts/huiwen-mincho.otf") format("opentype");
+  src:url("./fonts/huiwen-mincho.woff2") format("woff2");
   font-weight:400 700;
   font-style:normal;
   font-display:swap;
