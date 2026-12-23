@@ -20,7 +20,7 @@ const DEFAULT_COLOR = PALETTE[0];
 const DEFAULT_CAP = 'InCave CAMERA';
 const SLOT_COUNT = 17;
 
-/* 三种照片排列：爱心（17 格复刻参考图）、散落（不规则重叠）、网格 */
+/* 三种照片排列：爱心、散落、网格 */
 const LAYOUTS = {
   heart: {
     name: '爱心',
@@ -1469,7 +1469,7 @@ function openCrop(src, slot) {
   img.addEventListener('load', () => {
     st.iw = img.naturalWidth;
     st.ih = img.naturalHeight;
-    if (!st.iw || !st.ih) { toast('图片读取失败'); return; }
+    if (!st.iw || !st.ih) { toast('图片读取失败，请尝试重试'); return; }
     st.zoom = 1; st.tx = 0; st.ty = 0;
     zoomInput.value = 100;
     layout();
@@ -1530,7 +1530,7 @@ function openCrop(src, slot) {
   });
 
   body.querySelector('#cropOk').addEventListener('click', () => {
-    if (!st.iw || !st.vw) { toast('照片还没准备好'); return; }
+    if (!st.iw || !st.vw) { toast('照片还没准备好ww'); return; }
     const s = scale();
     const cw = st.vw / s;
     const ch = st.vh / s;
@@ -1621,14 +1621,14 @@ function panelTitle() {
     <div class="field">
       <label>字体</label>
       <select class="select" id="tFont">
-        <option value="brush">演示流云楷（毛笔感）</option>
-        <option value="mincho">汇文明朝体（复古明朝）</option>
+        <option value="brush">演示流云楷</option>
+        <option value="mincho">汇文明朝体</option>
         <option value="kai">楷体</option>
         <option value="song">宋体</option>
         <option value="sans">黑体</option>
       </select>
     </div>
-    <p class="note">演示流云楷与汇文明朝体分别从 <code>fonts/yanshi-liuyunkai.ttf</code> 和 <code>fonts/huiwen-mincho.otf</code> 加载；未放置文件或加载中会自动回退系统字体。</p>
+    <p class="note">演示流云楷与汇文明朝体分别从字库里加载；加载可能需要一点时间。未放置文件或加载中会自动回退系统字体。</p>
   `);
   const title = body.querySelector('#tTitle');
   const sub = body.querySelector('#tSub');
@@ -1657,7 +1657,7 @@ function panelBg() {
   currentPanel = 'bg';
   const body = openSheet('换背景', `
     <div class="field">
-      <label>纯色背景（取自莫兰迪配色）</label>
+      <label>纯色背景</label>
       <div class="swatches" id="swatches">
         ${PALETTE.map(c => `<button class="sw" data-color="${c}" style="--c:${c}" aria-pressed="${!state.bg && state.bgColor === c}" title="${c}"></button>`).join('')}
       </div>
@@ -2120,7 +2120,7 @@ function panelShare() {
       <button class="btn soft" id="shWall">导出墙文件 JSON</button>
       <button class="btn soft" id="shImg">先合成图片</button>
     </div>
-    <p class="note">照片会压缩成缩略图写进链接，照片越多链接越长。被聊天软件截断时，可以把墙文件 JSON 放进仓库，用 <b>?w=墙文件路径</b> 生成永久短链。</p>
+    <p class="note">照片会压缩成缩略图写进链接，照片越多链接越长。被聊天软件截断时，可以把墙文件 JSON 放进仓库，用 <b>?w=墙文件路径</b> 生成永久短链。至于这个嘛……我还没做（</p>
   `);
   body.querySelector('#shFull').addEventListener('click', () => shareLink(true));
   body.querySelector('#shLite').addEventListener('click', () => shareLink(false));
